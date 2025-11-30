@@ -1,0 +1,159 @@
+/* styles.css — coloca en src/main/resources/static/css/styles.css */
+
+/* Fuente ligera desde Google Fonts (carga externa, opcional) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+:root{
+  --bg: #f6f8fb;
+  --card: #ffffff;
+  --accent: #2563eb; /* azul moderado */
+  --accent-dark: #1e40af;
+  --muted: #000000;
+  --danger: #dc2626;
+  --radius: 8px;
+  --max-width: 980px;
+}
+
+*{ box-sizing: border-box; margin:0; padding:0; font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+
+body{
+  background: var(--bg);
+  color: #111827;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Layout */
+.container{
+  max-width: var(--max-width);
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+/* Header */
+.site-header{
+  background: linear-gradient(90deg, rgba(37, 100, 235, 0.4), rgba(37, 100, 235, 0.3), rgba(37, 100, 235, 0.4));
+  border-bottom: 1px solid rgba(16, 24, 40, 0.059);
+  padding: 12px 0;
+}
+.header-inner{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.brand{
+  font-size: 1.25rem;
+  color: var(--accent-dark);
+  font-weight: 600;
+}
+.site-header.small .brand{ font-size: 1rem; }
+
+.main-nav a{ margin-left: 12px; text-decoration: none; color: var(--muted); }
+
+/* Buttons */
+.btn-primary{
+  background: var(--accent);
+  color: rgb(255, 255, 255);
+  padding: 8px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  display: inline-block;
+  font-weight: 600;
+}
+.btn-primary.large{ padding: 12px 18px; font-size: 1rem; }
+.btn-outline{
+  background: transparent;
+  color: var(--accent-dark);
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(16,24,40,0.06);
+  text-decoration: none;
+  margin-left: 8px;
+}
+.btn-link{ color: var(--accent-dark); text-decoration: none; margin-right: 8px; }
+.btn-danger{
+  background: transparent;
+  color: var(--danger);
+  text-decoration: none;
+  border: 1px solid rgba(220,38,38,0.08);
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+
+/* Hero */
+.hero{
+  background: linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,0.8) 100%);
+  padding: 28px;
+  border-radius: var(--radius);
+  box-shadow: 0 6px 18px rgba(15,23,42,0.04);
+  margin-bottom: 20px;
+}
+.info-cards{ display:flex; gap:16px; margin-top: 16px; }
+.card{ background: var(--card); padding: 18px; border-radius: var(--radius); box-shadow: 0 6px 18px rgba(15,23,42,0.04); flex:1; }
+
+/* Forms */
+.form-card{ max-width: 760px; margin: 0 auto; }
+.form-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 18px;
+}
+.form-grid label{ font-size: 0.9rem; color: var(--muted); margin-bottom: 6px; display:block; }
+.form-grid input[type="text"],
+.form-grid input[type="number"],
+.form-grid input[type="email"],
+.form-grid textarea,
+.form-grid select{
+  padding: 10px 12px;
+  border: 1px solid rgba(15,23,42,0.08);
+  border-radius: 8px;
+  width: 100%;
+  background: white;
+}
+.form-actions{ display:flex; gap: 8px; justify-content:flex-start; margin-top:8px; }
+
+/* Table */
+.table-card{ overflow-x: auto; }
+.table-wrapper{ margin-top: 12px; }
+.products-table{
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.products-table thead th{
+  text-align: left;
+  padding: 12px 14px;
+  background: linear-gradient(90deg,#f8fafc,#fff);
+  font-weight: 600;
+  color: #111827;
+  border-bottom: 1px solid rgba(15,23,42,0.06);
+}
+.products-table tbody td{
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(15,23,42,0.04);
+  vertical-align: middle;
+}
+.products-table tbody tr:hover{
+  background: rgba(37,99,235,0.03);
+}
+
+/* Actions column style */
+.actions a{ margin-right: 8px; text-decoration: none; }
+
+/* Footer */
+.site-footer{
+  margin-top: 28px;
+  padding: 12px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 720px){
+  .form-grid{ grid-template-columns: 1fr; }
+  .info-cards{ flex-direction: column; }
+  .header-inner{ flex-direction: column; gap:8px; align-items:flex-start; }
+}

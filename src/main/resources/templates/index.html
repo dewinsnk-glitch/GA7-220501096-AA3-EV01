@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>ProductoApp - Inicio</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="brand">ProductoApp</h1>
+      <nav class="main-nav">
+        <a th:href="@{/products/list}" class="btn-link">Ver productos</a>
+        <a th:href="@{/products/new}" class="btn-primary">Agregar producto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h2>Gestión de productos</h2>
+      <p>Aplicación hecha con Spring Boot, Thymeleaf y H2 para ver y administrar productos fácilmente.</p>
+      <p>
+        <a th:href="@{/products/list}" class="btn-primary large">Ir al listado</a>
+        <a th:href="@{/products/new}" class="btn-outline">Agregar uno nuevo</a>
+      </p>
+    </section>
+
+    <section class="info-cards">
+      <div class="card">
+        <h3>CRUD básico</h3>
+        <p>Crear, listar, editar y eliminar productos en memoria (H2).</p>
+      </div>
+      <div class="card">
+        <h3>GA7-220501096-AA3-EV01</h3>
+        <p>Codificación del módulo del proyecto
+aplicando alguno de los framework vistos en el componente formativo.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© <span th:text="${T(java.time.Year).now().value}">2025</span> Dewin Salgado — ProductoApp</small>
+    </div>
+  </footer>
+</body>
+</html>
